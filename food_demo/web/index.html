@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food photo to calories, on device</title>
+  <meta name="description" content="Take a photo of a dish. The model runs on your device, works offline, and shows the calories for a typical serving.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f6f5c">
+  <style>
+    :root {
+      --bg: #f7f8f6; --card: #ffffff; --text: #1d2521; --muted: #5d6a63;
+      --accent: #1f6f5c; --warn-bg: #fff4d6; --warn-text: #6b4b00; --ok-bg: #e2f3ec;
+      --line: #dfe5e1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121715; --card: #1b221f; --text: #e8efeb; --muted: #9fb0a7;
+        --accent: #5fc3a5; --warn-bg: #3a300f; --warn-text: #ffd98a; --ok-bg: #173329;
+        --line: #2b3632;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #121715; --card: #1b221f; --text: #e8efeb; --muted: #9fb0a7;
+      --accent: #5fc3a5; --warn-bg: #3a300f; --warn-text: #ffd98a; --ok-bg: #173329;
+      --line: #2b3632;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 16px; }
+    header h1 { font-size: 1.6rem; margin: 8px 0 4px; }
+    .lead { color: var(--muted); margin: 0 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px; margin: 12px 0; }
+    .badge { display: inline-block; font-size: .85rem; padding: 2px 10px; border-radius: 999px;
+      background: var(--line); color: var(--muted); }
+    .badge.ok { background: var(--ok-bg); color: var(--accent); }
+    .banner { background: var(--warn-bg); color: var(--warn-text); border-radius: 10px;
+      padding: 10px 12px; margin: 12px 0; font-size: .95rem; }
+    .button { display: block; width: 100%; text-align: center; background: var(--accent);
+      color: #fff; border-radius: 12px; padding: 16px; font-size: 1.05rem; font-weight: 600;
+      cursor: pointer; }
+    .button:focus-within { outline: 3px solid var(--line); }
+    input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    #preview { display: block; width: 100%; max-height: 320px; object-fit: contain;
+      border-radius: 12px; margin-top: 12px; background: var(--line); }
+    #status { min-height: 1.5em; color: var(--muted); margin: 12px 0 0; }
+    ul.results { list-style: none; padding: 0; margin: 0; }
+    ul.results li { margin: 10px 0; }
+    .row { display: flex; justify-content: space-between; gap: 12px; }
+    .name { text-transform: capitalize; }
+    .pct { font-variant-numeric: tabular-nums; color: var(--muted); }
+    .bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar > div { height: 100%; background: var(--accent); }
+    .timing { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+    #nutrition h3 { margin: 0 0 8px; text-transform: capitalize; }
+    dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; }
+    dt { color: var(--muted); } dd { margin: 0; font-weight: 600; text-align: right; }
+    .muted { color: var(--muted); font-size: .9rem; }
+    footer { color: var(--muted); font-size: .88rem; margin: 24px 0 40px; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Food photo to calories</h1>
+    <p class="lead">Take or choose a photo of a dish. The model runs on your device.
+      Your photo is never uploaded.</p>
+    <span id="netbadge" class="badge">Checking connection…</span>
+  </header>
+
+  <p id="demo-banner" class="banner" hidden>
+    <strong>Demo model.</strong> The labels here are placeholders, so the results are not food
+    recognition yet. This shows the app working end to end.
+  </p>
+
+  <section class="card">
+    <label class="button" for="picker">Choose or take a photo</label>
+    <input id="picker" type="file" accept="image/*" capture="environment">
+    <img id="preview" alt="Your photo" hidden>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="results-card" aria-live="polite">
+    <h2 style="margin-top:0;font-size:1.1rem">What it looks like</h2>
+    <ul id="results" class="results"></ul>
+    <p id="timing" class="timing"></p>
+  </section>
+
+  <section class="card" id="nutrition" hidden></section>
+
+  <footer>
+    <p>Model: <span id="model-name">loading…</span>. Calorie values are estimates for one typical
+      serving and are for information only, not medical advice.</p>
+    <p><a href="benchmark.html">How the compressed model was measured</a></p>
+  </footer>
+</main>
+<script src="vendor/ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

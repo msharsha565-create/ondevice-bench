@@ -1,0 +1,9 @@
+{
+  "name": "Food photo to calories (on device)",
+  "short_name": "Food calories",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f6",
+  "theme_color": "#1f6f5c"
+}

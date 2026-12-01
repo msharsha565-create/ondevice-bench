@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model compression results</title>
+  <style>
+    :root { --bg:#f7f8f6; --card:#fff; --text:#1d2521; --muted:#5d6a63; --accent:#1f6f5c; --line:#dfe5e1; --warn-bg:#fff4d6; --warn-text:#6b4b00; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg:#121715; --card:#1b221f; --text:#e8efeb; --muted:#9fb0a7; --accent:#5fc3a5; --line:#2b3632; --warn-bg:#3a300f; --warn-text:#ffd98a; }
+    }
+    :root[data-theme="dark"] { --bg:#121715; --card:#1b221f; --text:#e8efeb; --muted:#9fb0a7; --accent:#5fc3a5; --line:#2b3632; --warn-bg:#3a300f; --warn-text:#ffd98a; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 16px; }
+    a { color: var(--accent); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; overflow-x: auto; }
+    .banner { background:var(--warn-bg); color:var(--warn-text); border-radius:10px; padding:10px 12px; }
+    table { width:100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+    th { color: var(--muted); font-weight:600; font-size:.9rem; }
+    .bars { display:grid; gap:10px; }
+    .bar-row { display:grid; grid-template-columns: 90px 1fr 80px; gap:10px; align-items:center; }
+    .track { height:12px; background:var(--line); border-radius:999px; overflow:hidden; }
+    .track > div { height:100%; background:var(--accent); }
+    .muted { color:var(--muted); font-size:.9rem; }
+    @media (max-width: 480px) { .bar-row { grid-template-columns: 70px 1fr; } .bar-row .val { grid-column: 2; } }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">&larr; Back to the app</a></p>
+  <h1>How the model was compressed</h1>
+  <p id="intro" class="muted"></p>
+  <p id="demo-banner" class="banner" hidden><strong>Demo data.</strong> These numbers come from a synthetic test, not from food images.</p>
+
+  <section class="card">
+    <h2 style="margin-top:0">Size, accuracy and speed</h2>
+    <div id="table"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Size (MB)</h2>
+    <div id="bars-size" class="bars"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Accuracy (top-1)</h2>
+    <div id="bars-acc" class="bars"></div>
+  </section>
+
+  <p class="muted" id="footnote"></p>
+</main>
+<script src="benchmark.js"></script>
+</body>
+</html>

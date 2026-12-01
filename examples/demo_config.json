@@ -1,0 +1,20 @@
+{
+  "model": "examples/demo/model.onnx",
+  "task": {
+    "type": "classification",
+    "dataset": "examples/demo/data.npz",
+    "input_name": "input"
+  },
+  "variants": ["fp32", "int8_dynamic", "int8_static", "demo_plugins:prune"],
+  "variant_options": {
+    "int8_static": {"calib_samples": 100},
+    "demo_plugins:prune": {"sparsity": 0.3}
+  },
+  "criteria": {
+    "max_metric_drop": 0.05,
+    "max_size_mb": 5.0,
+    "max_latency_ms": 50.0
+  },
+  "benchmark": {"threads": 1, "warmup": 5, "runs": 50},
+  "output_dir": "runs/demo"
+}

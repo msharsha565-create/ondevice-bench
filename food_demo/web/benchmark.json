@@ -1,0 +1,46 @@
+{
+  "dataset": "SYNTHETIC demo data (labels from the model itself + 10% noise). Not real accuracy.",
+  "demo": true,
+  "variants": [
+    {
+      "name": "fp32",
+      "file": "fp32.onnx",
+      "size_mb": 4.085328102111816,
+      "top1": 0.92,
+      "samples": 300,
+      "latency_median_ms": 0.318567999997299,
+      "latency_p90_ms": 0.489418999990221,
+      "host": "harness run on host CPU (ONNX Runtime)"
+    },
+    {
+      "name": "int8_dynamic",
+      "file": "int8_dynamic.onnx",
+      "size_mb": 1.0257349014282227,
+      "top1": 0.9166666666666666,
+      "samples": 300,
+      "latency_median_ms": 0.799471499988158,
+      "latency_p90_ms": 0.9119910000094933,
+      "host": "harness run on host CPU (ONNX Runtime)"
+    },
+    {
+      "name": "int8_static",
+      "file": "int8_static.onnx",
+      "size_mb": 1.0268678665161133,
+      "top1": 0.9133333333333333,
+      "samples": 300,
+      "latency_median_ms": 0.10503200000755442,
+      "latency_p90_ms": 0.137858000016422,
+      "host": "harness run on host CPU (ONNX Runtime)"
+    },
+    {
+      "name": "demo_plugins:prune",
+      "file": "demo_plugins_prune.onnx",
+      "size_mb": 4.085328102111816,
+      "top1": 0.8233333333333334,
+      "samples": 300,
+      "latency_median_ms": 0.3223454999954356,
+      "latency_p90_ms": 0.40187400000490925,
+      "host": "harness run on host CPU (ONNX Runtime)"
+    }
+  ]
+}

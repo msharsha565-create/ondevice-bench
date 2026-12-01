@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Generated run output
+runs/
+examples/demo/
+food_demo/_work/
+food_demo/assets/
+food_demo/web/models/food101_*.onnx
+
+# Gradle / Android
+device/**/build/
+device/**/.gradle/
+device/.gradle/
+device/android-app/**/build/
+*.apk
+local.properties
+
+# OS / editor
+.DS_Store
+.idea/
+*.swp

@@ -1,0 +1,62 @@
+# Publishes food_demo/web to GitHub Pages.
+# Default: deploys the demo model (no real food recognition).
+# Run manually with full_assets=true to download Food-101 and benchmark it first (needs
+# access to huggingface.co and its CDN from GitHub's runners).
+name: Deploy food demo
+
+on:
+  push:
+    branches: [main]
+    paths: ["food_demo/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+    inputs:
+      full_assets:
+        description: "Download Food-101 models and benchmark them"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy onnx onnxruntime pillow pyarrow
+      - name: Fetch Food-101 assets
+        if: ${{ inputs.full_assets }}
+        run: python food_demo/scripts/fetch_assets.py --samples 500
+      - name: Check the configured model exists
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          web = pathlib.Path("food_demo/web")
+          cfg = json.loads((web / "models" / "config.json").read_text())
+          model = web / cfg["model"]
+          if not model.exists():
+              sys.exit(f"config points at missing model: {model}")
+          print("deploying", cfg["name"], "(demo)" if cfg.get("demo") else "")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: food_demo/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
