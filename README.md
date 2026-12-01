@@ -2,9 +2,9 @@
 
 Shrink an ONNX model, check its accuracy, size and speed, and decide which version is safe to ship to a phone. The repo includes a benchmark harness, an Android/JVM runner for measuring on real devices, and a browser demo that runs a food-recognition model offline.
 
-![CI](https://github.com/OWNER/ondevice-bench/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/msharsha565-create/ondevice-bench/actions/workflows/ci.yml/badge.svg)
 
-**Live demo:** `https://OWNER.github.io/ondevice-bench/` (after you enable GitHub Pages, see below)
+**Live demo:** `https://msharsha565-create.github.io/ondevice-bench/` (after you enable GitHub Pages, see below)
 
 ## What's in here
 
